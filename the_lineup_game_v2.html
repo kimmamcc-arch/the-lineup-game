@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Lineup — AI Collective Group</title>
+<link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --green: #247718;
+  --green-light: #e8f5e4;
+  --green-mid: #3a9e2a;
+  --yellow: #ffd217;
+  --yellow-dark: #c9a200;
+  --orange: #f2632a;
+  --blue: #4297fc;
+  --navy: #165593;
+  --black: #111;
+  --gray: #f5f5f3;
+  --gray-mid: #e0e0dc;
+  --gray-text: #666;
+  --white: #fff;
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+body {
+  font-family: 'Inter', sans-serif;
+  background: #f0f0ec;
+  color: var(--black);
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+.game-wrap {
+  max-width: 460px;
+  width: 100%;
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+}
+.header {
+  background: var(--green);
+  color: var(--white);
+  padding: 1.5rem 1.5rem 1.25rem;
+  text-align: center;
+}
+.header-logo {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--yellow);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+.header h1 {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.header-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.88);
+  line-height: 1.55;
+  margin-bottom: 0.75rem;
+}
+.feature-link {
+  display: inline-block;
+  background: var(--yellow);
+  color: #6b4f00;
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 0.35rem 1rem;
+  border-radius: 20px;
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: background 0.18s;
+  cursor: pointer;
+  border: none;
+}
+.feature-link:hover { background: #ffe566; }
+
+/* Modal overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.55);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-overlay.show { display: flex; }
+.modal-box {
+  background: var(--white);
+  border-radius: var(--radius);
+  max-width: 480px;
+  width: 100%;
+  overflow: hidden;
+  animation: fadeIn 0.25s ease;
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.modal-header {
+  background: var(--green);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.modal-header h2 {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--white);
+}
+.modal-close {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.8);
+  font-size: 22px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0 0 0 1rem;
+}
+.modal-close:hover { color: var(--white); }
+.modal-body { padding: 1.25rem 1.5rem 1.5rem; }
+.modal-note {
+  font-size: 11px;
+  color: var(--gray-text);
+  margin-bottom: 1rem;
+  font-style: italic;
+}
+.chart-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.chart-table th {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  background: var(--gray);
+  color: var(--gray-text);
+  border-bottom: 2px solid var(--gray-mid);
+}
+.chart-table th:first-child { border-radius: 6px 0 0 0; }
+.chart-table th:last-child { border-radius: 0 6px 0 0; }
+.chart-table td {
+  padding: 0.65rem 0.75rem;
+  vertical-align: top;
+  border-bottom: 1px solid var(--gray-mid);
+  line-height: 1.5;
+}
+.chart-table tr:last-child td { border-bottom: none; }
+.chart-table td:first-child {
+  font-family: 'Lexend Deca', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.tool-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  padding: 2px 7px;
+  border-radius: 20px;
+  margin: 2px 2px 2px 0;
+  font-weight: 500;
+}
+.tag-start { background: #e8f5e4; color: #1a5c10; }
+.tag-also { background: #edf3ff; color: var(--navy); }
+
+/* Category view */
+.category-section { padding: 1.5rem 1.5rem 0; }
+.category-label {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gray-text);
+  text-transform: uppercase;
+  margin-bottom: 0.9rem;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.cat-btn {
+  background: var(--white);
+  border: 1.5px solid var(--gray-mid);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem 0.6rem;
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+  line-height: 1.4;
+}
+.cat-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-light); }
+.cat-btn.active { background: var(--green); border-color: var(--green); color: var(--white); }
+
+/* Game view */
+.scenario-section { padding: 1.5rem; }
+.scenario-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.9rem;
+}
+.scenario-num {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--gray-text);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 12px;
+  color: var(--gray-text);
+  cursor: pointer;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+}
+.back-btn:hover { color: var(--green); }
+.scenario-card {
+  background: var(--gray);
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  border-left: 4px solid var(--yellow);
+}
+.scenario-card p { font-size: 14px; line-height: 1.65; color: var(--black); }
+.output-badge {
+  display: inline-block;
+  background: #fff5d6;
+  border: 1px solid #e8c430;
+  color: #7a5800;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 20px;
+  margin-bottom: 0.5rem;
+  font-family: 'Lexend Deca', sans-serif;
+  letter-spacing: 0.04em;
+}
+.pick-label {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gray-text);
+  text-transform: uppercase;
+  margin-bottom: 0.85rem;
+}
+.tools-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.tool-btn {
+  background: var(--white);
+  border: 1.5px solid var(--gray-mid);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.6rem;
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+.tool-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--navy); background: #edf4ff; }
+.tool-btn.selected-right { background: var(--green-light) !important; border-color: var(--green) !important; color: var(--green) !important; font-weight: 600; }
+.tool-btn.selected-wrong { background: #fff0ec !important; border-color: var(--orange) !important; color: var(--orange) !important; }
+.tool-btn.is-best { border-color: var(--green); border-width: 2px; }
+.tool-btn.is-second { border-color: var(--blue); border-width: 2px; }
+.tool-btn:disabled { cursor: default; }
+.specialty-btn {
+  width: 100%;
+  background: var(--white);
+  border: 1.5px solid var(--gray-mid);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 0.6rem;
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--black);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+  margin-bottom: 10px;
+}
+.specialty-btn:hover:not(:disabled) { border-color: var(--blue); color: var(--navy); background: #edf4ff; }
+.specialty-btn.selected-right { background: var(--green-light) !important; border-color: var(--green) !important; color: var(--green) !important; font-weight: 600; }
+.specialty-btn.selected-wrong { background: #fff0ec !important; border-color: var(--orange) !important; color: var(--orange) !important; }
+.specialty-btn.is-best { border-color: var(--green); border-width: 2px; }
+.specialty-btn.is-second { border-color: var(--blue); border-width: 2px; }
+.specialty-btn:disabled { cursor: default; }
+
+.result-box {
+  border-radius: var(--radius-sm);
+  padding: 1.1rem 1.25rem;
+  margin: 0.85rem 0;
+  display: none;
+}
+.result-box.show { display: block; animation: fadeIn 0.3s ease; }
+.result-box.correct { background: var(--green-light); border: 1.5px solid #b6ddb0; }
+.result-box.wrong { background: #fff4f0; border: 1.5px solid #f5c4b0; }
+.result-header { display: flex; align-items: center; gap: 10px; margin-bottom: 0.6rem; }
+.result-icon { font-size: 20px; }
+.result-title { font-family: 'Lexend Deca', sans-serif; font-size: 14px; font-weight: 600; }
+.result-title.green { color: var(--green); }
+.result-title.orange { color: var(--orange); }
+.result-text { font-size: 13px; line-height: 1.65; color: #333; margin-bottom: 0.75rem; }
+.result-ranking { padding-top: 0.6rem; border-top: 1px solid rgba(0,0,0,0.08); margin-bottom: 0.6rem; }
+.rank-item { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 0.4rem; font-size: 13px; color: #444; line-height: 1.5; }
+.rank-badge {
+  flex-shrink: 0;
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  margin-top: 2px;
+}
+.rank-badge.gold { background: var(--yellow); color: #7a5f00; }
+.rank-badge.silver { background: #dce8ff; color: var(--navy); }
+.combo-note {
+  font-size: 12px;
+  color: var(--navy);
+  font-style: italic;
+  margin-top: 0.5rem;
+  line-height: 1.55;
+}
+.tell-more-btn {
+  background: none;
+  border: 1.5px solid var(--navy);
+  border-radius: 20px;
+  padding: 0.4rem 1.1rem;
+  font-size: 12px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  color: var(--navy);
+  cursor: pointer;
+  margin-top: 0.75rem;
+  transition: all 0.18s;
+}
+.tell-more-btn:hover { background: var(--navy); color: var(--white); }
+.tell-more-panel {
+  display: none;
+  background: #edf3ff;
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.1rem;
+  margin-top: 0.75rem;
+}
+.tell-more-panel.show { display: block; animation: fadeIn 0.25s ease; }
+.tell-more-panel h4 {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 0.4rem;
+  margin-top: 0.65rem;
+}
+.tell-more-panel h4:first-child { margin-top: 0; }
+.tell-more-panel ul { padding-left: 1.1rem; }
+.tell-more-panel li { font-size: 12px; color: #2a4a7a; line-height: 1.65; margin-bottom: 0.2rem; }
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1.1rem;
+}
+.nav-btn {
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: 20px;
+  padding: 0.65rem 1.6rem;
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+.nav-btn:hover:not(:disabled) { background: var(--green-mid); }
+.nav-btn:disabled { opacity: 0.35; cursor: default; }
+.progress-dots { display: flex; gap: 6px; align-items: center; }
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: var(--gray-mid);
+  transition: background 0.2s;
+}
+.dot.done { background: var(--green); }
+.dot.active { background: var(--yellow); border: 2px solid var(--yellow-dark); }
+
+.disclaimer {
+  font-size: 11px;
+  color: var(--gray-text);
+  text-align: center;
+  padding: 0.5rem 1.5rem 1.25rem;
+  line-height: 1.6;
+}
+.disclaimer span { color: var(--orange); font-weight: 600; }
+.intro-note {
+  padding: 1rem 1.5rem 0;
+  font-size: 13px;
+  color: var(--gray-text);
+  line-height: 1.65;
+}
+
+.finish-screen {
+  text-align: center;
+  padding: 2.5rem 1.75rem;
+  display: none;
+}
+.finish-screen.show { display: block; }
+.finish-icon { font-size: 52px; margin-bottom: 1rem; }
+.finish-screen h2 {
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--green);
+  margin-bottom: 0.75rem;
+}
+.finish-screen p { font-size: 14px; color: #444; line-height: 1.65; margin-bottom: 1.5rem; }
+.restart-btn {
+  background: var(--green);
+  color: var(--white);
+  border: none;
+  border-radius: 20px;
+  padding: 0.8rem 2.2rem;
+  font-family: 'Lexend Deca', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.restart-btn:hover { background: var(--green-mid); }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pop { 0% { transform: scale(0.85); opacity: 0; } 60% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.pop { animation: pop 0.32s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- Feature Chart Modal -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>Bot Feature Guide</h2>
+      <button class="modal-close" onclick="closeModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="modal-note">Quick-reference guide to each major tool's strengths. Tools evolve fast — think of this as a starting point, not a final word.</p>
+      <table class="chart-table">
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Start here for…</th>
+            <th>Also useful for…</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="tool-dot" style="background:#10a37f"></span>ChatGPT</td>
+            <td>
+              <span class="tag tag-start">Drafting & writing</span>
+              <span class="tag tag-start">Brainstorming</span>
+              <span class="tag tag-start">Role-play & practice</span>
+              <span class="tag tag-start">Image creation</span>
+            </td>
+            <td>
+              <span class="tag tag-also">Basic research</span>
+              <span class="tag tag-also">Summarizing</span>
+              <span class="tag tag-also">Coding help</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tool-dot" style="background:#4285f4"></span>Gemini</td>
+            <td>
+              <span class="tag tag-start">Google Workspace</span>
+              <span class="tag tag-start">Gmail & Docs tasks</span>
+              <span class="tag tag-start">Multimodal input</span>
+            </td>
+            <td>
+              <span class="tag tag-also">Long documents</span>
+              <span class="tag tag-also">Web research</span>
+              <span class="tag tag-also">Video understanding</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tool-dot" style="background:#cc785c"></span>Claude</td>
+            <td>
+              <span class="tag tag-start">Long documents</span>
+              <span class="tag tag-start">Nuanced writing</span>
+              <span class="tag tag-start">Sensitive topics</span>
+              <span class="tag tag-start">Editing & voice</span>
+            </td>
+            <td>
+              <span class="tag tag-also">Research synthesis</span>
+              <span class="tag tag-also">Scenario planning</span>
+              <span class="tag tag-also">Coding</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tool-dot" style="background:#20b8cd"></span>Perplexity</td>
+            <td>
+              <span class="tag tag-start">Cited research</span>
+              <span class="tag tag-start">Fact-checking</span>
+              <span class="tag tag-start">Current events</span>
+            </td>
+            <td>
+              <span class="tag tag-also">Comparing sources</span>
+              <span class="tag tag-also">Quick answers</span>
+              <span class="tag tag-also">News monitoring</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tool-dot" style="background:#0078d4"></span>Copilot</td>
+            <td>
+              <span class="tag tag-start">Microsoft 365</span>
+              <span class="tag tag-start">Word & Outlook</span>
+              <span class="tag tag-start">Teams summaries</span>
+            </td>
+            <td>
+              <span class="tag tag-also">Web search</span>
+              <span class="tag tag-also">Code (VS Code)</span>
+              <span class="tag tag-also">Excel analysis</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tool-dot" style="background:#ff3000"></span>Adobe Firefly</td>
+            <td>
+              <span class="tag tag-start">AI image creation</span>
+              <span class="tag tag-start">AI video clips</span>
+              <span class="tag tag-start">Brand-safe visuals</span>
+            </td>
+            <td>
+              <span class="tag tag-also">Photoshop edits</span>
+              <span class="tag tag-also">Social graphics</span>
+              <span class="tag tag-also">Background removal</span>
+            </td>
+          </tr>
+          <tr>
+            <td><span class="tool-dot" style="background:#247718"></span>NotebookLM</td>
+            <td>
+              <span class="tag tag-start">Your own documents</span>
+              <span class="tag tag-start">Multi-source analysis</span>
+              <span class="tag tag-start">Audio summaries</span>
+            </td>
+            <td>
+              <span class="tag tag-also">Study guides</span>
+              <span class="tag tag-also">Research synthesis</span>
+              <span class="tag tag-also">Slide decks</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="game-wrap">
+  <div class="header">
+    <div class="header-logo">AI Collective Group</div>
+    <h1>The Lineup</h1>
+    <p class="header-sub">What GenAI tool is best for your situation?<br>Click on your role. View the goal. Choose the bot.</p>
+    <button class="feature-link" onclick="openModal()">🗂 Bot Feature Guide</button>
+  </div>
+
+  <div id="category-view">
+    <div class="category-section">
+      <div class="category-label">Choose your role</div>
+      <div class="category-grid">
+        <button class="cat-btn" onclick="startCategory('volunteer')">🤝 Volunteer</button>
+        <button class="cat-btn" onclick="startCategory('manager')">📋 Manager</button>
+        <button class="cat-btn" onclick="startCategory('student')">🎓 Student</button>
+        <button class="cat-btn" onclick="startCategory('executive')">💼 Executive</button>
+      </div>
+      <div style="margin-top:10px;">
+        <button class="cat-btn" style="width:100%;" onclick="startCategory('personal')">🏡 Personal (Health, Money &amp; Life)</button>
+      </div>
+    </div>
+    <p class="intro-note">3 quick scenarios per role. No scores — just sharper instincts. Each answer shows you the top two picks and whether they work together or go head-to-head.</p>
+    <p class="disclaimer"><span>Note:</span> AI tools evolve fast. These recommendations reflect current capabilities and may shift as the bots do. Always verify outputs before using them professionally.</p>
+  </div>
+
+  <div id="game-view" style="display:none;">
+    <div class="scenario-section">
+      <div class="scenario-top">
+        <div class="scenario-num" id="scenario-num">Scenario 1 of 3</div>
+        <button class="back-btn" onclick="backToCategories()">← All roles</button>
+      </div>
+      <div class="scenario-card">
+        <div id="output-badge-wrap"></div>
+        <p id="scenario-text"></p>
+      </div>
+      <div class="pick-label">Which tool do you reach for?</div>
+      <div class="tools-grid" id="tools-grid"></div>
+      <div id="specialty-slot"></div>
+      <div class="result-box" id="result-box">
+        <div class="result-header">
+          <span class="result-icon" id="result-icon"></span>
+          <span class="result-title" id="result-title"></span>
+        </div>
+        <p class="result-text" id="result-text"></p>
+        <div class="result-ranking" id="result-ranking"></div>
+        <div id="combo-note-wrap"></div>
+        <button class="tell-more-btn" id="tell-more-btn" onclick="toggleTellMore()">+ Tell me more</button>
+        <div class="tell-more-panel" id="tell-more-panel"></div>
+      </div>
+      <div class="nav-row">
+        <div class="progress-dots" id="progress-dots"></div>
+        <button class="nav-btn" id="next-btn" onclick="nextScenario()" disabled>Next →</button>
+      </div>
+    </div>
+    <p class="disclaimer"><span>Note:</span> AI tools evolve fast — capabilities and free-tier limits change frequently. Always check the tool's current plan page.</p>
+  </div>
+
+  <div class="finish-screen" id="finish-screen">
+    <div class="finish-icon">⭐</div>
+    <h2>You've got good instincts.</h2>
+    <p>The more you play with the tools, the more this becomes second nature. Try a different role — or go test your picks in the wild.</p>
+    <button class="restart-btn" onclick="backToCategories()">Play another role</button>
+    <p style="font-size:11px;color:var(--gray-text);margin-top:1.25rem;">AI Collective Group · aicollectivegroup.com</p>
+  </div>
+</div>
+
+<script>
+// SCENARIO DATA
+// best/second reference the tool button labels exactly
+const scenarios = {
+  volunteer: [
+    {
+      text: "You're coordinating 40 volunteers for a weekend event. Draft a warm, clear email covering logistics, parking, and what to bring — without it sounding like a corporate memo.",
+      outputType: null,
+      best: "Claude", second: "ChatGPT",
+      bestReason: "Claude's free tier is strongest for tone-sensitive writing. It excels at sounding genuinely human, not corporate — and holds your voice across long drafts without aggressive rewrites. Note: Claude's free tier has message limits; draft in one focused session.",
+      wrongFeedback: "Try it, and you may find better results with Claude — for human-facing communications where tone really matters, its instinct for warmth and authenticity is hard to beat on the free tier.",
+      combo: "Use Claude to draft, then ask ChatGPT to generate a shorter text-message version for day-of reminders.", comboType: "together",
+      tellMore: {
+        "Claude": ["Best free-tier option for tone-sensitive, human-facing writing","Preserves voice when editing — won't aggressively rewrite your style","Handles emotionally nuanced content well","Free tier has message caps — work in one focused session for best results"],
+        "ChatGPT": ["Strong at restructuring drafts and generating variations fast","Good at adapting length and formality on request","Free tier has 3-hour usage windows; simpler tasks hit limits less quickly","Slightly more likely to default to polished-but-generic language"]
+      }
+    },
+    {
+      text: "You want to find recent data on volunteer burnout rates for a grant proposal. You need credible sources a reviewer can actually check.",
+      outputType: null,
+      best: "Perplexity", second: "ChatGPT",
+      bestReason: "Perplexity's free tier does unlimited basic web searches with inline citations — exactly what you need when a grant reviewer might check your footnotes. ChatGPT can fabricate convincing-sounding references. Don't risk it.",
+      wrongFeedback: "Try it, and you may find better results with Perplexity — for cited research, it's the only free tool that shows its sources by default. Always verify the final citation in the original source.",
+      combo: "Use Perplexity to find and verify sources, then Claude or ChatGPT to weave them into your proposal narrative.", comboType: "together",
+      tellMore: {
+        "Perplexity": ["Unlimited basic web search on free tier with inline citations","Free tier limited to 5 Pro Searches/day — use standard search for most research tasks","Cannot do deep file analysis on free tier (5MB limit)","Always click through to verify citations before including in formal documents"],
+        "ChatGPT": ["Strong at turning research bullets into grant-ready prose","Free tier works well for shorter synthesis tasks","Do NOT use for citations — it generates plausible-sounding but sometimes fabricated references","Combine: Perplexity for sources, ChatGPT for narrative"]
+      }
+    },
+    {
+      text: "Your organization ran three focus groups on community needs. You have transcripts and notes in different formats. You need to find patterns across all of them and produce a summary report.",
+      outputType: "📄 Output: written report",
+      best: "NotebookLM", second: "Claude",
+      bestReason: "NotebookLM is built for exactly this: upload your transcripts and notes as sources, then ask it to find themes, surface quotes, and produce a summary. It only answers from your actual documents — no hallucinations, every insight cited. Free tier allows 50 sources per notebook.",
+      wrongFeedback: "Try it, and you may find better results with NotebookLM — when you have your own documents and need grounded, cited analysis across multiple sources, it's the most reliable free tool for the job.",
+      combo: "Use NotebookLM to analyze and extract key themes, then paste the findings into Claude to write the final polished report.", comboType: "together",
+      tellMore: {
+        "NotebookLM": ["Free tier: 100 notebooks, 50 sources per notebook, 50 chat queries per day","Answers only from your uploaded documents — zero hallucination risk","Generates Audio Overviews (podcast summaries) of your documents — useful for sharing findings","Cannot search the web or pull in new information beyond what you upload","Export is limited — use it as your analysis engine, then write final output elsewhere"],
+        "Claude": ["Strong at synthesizing pasted content into polished prose","Free tier has message limits — best for final report drafting, not extended back-and-forth analysis","Handles long pasted documents well if you can't upload directly"]
+      }
+    }
+  ],
+  manager: [
+    {
+      text: "Three direct reports submitted project updates in different formats and lengths. You need one clean summary for your boss by noon.",
+      outputType: null,
+      best: "Claude", second: "ChatGPT",
+      bestReason: "Claude's free tier handles long, messy documents better than any other free option — it reads across multiple pasted documents, reconciles inconsistencies, and produces clean structured output without losing important details.",
+      wrongFeedback: "Try it, and you may find better results with Claude — for synthesizing multiple messy documents into one clean output, its long-context handling on the free tier is the most consistent available.",
+      combo: "These two are close. Claude for synthesis quality; ChatGPT if you need to quickly generate two or three different summary formats to choose from.", comboType: "either",
+      tellMore: {
+        "Claude": ["Best free-tier option for long-context document work — reads and reconciles multiple pasted sources","Strong at structured output: tables, bullets, executive summaries","Free tier has message caps — do this in one focused session","Research shows Claude preserves nuance and catches gaps other free tools miss on long docs"],
+        "ChatGPT": ["Fast at reformatting and restructuring text","Good at generating multiple summary versions quickly","Free tier usage resets every 3 hours — good for shorter tasks","Slightly weaker than Claude on very long or multi-document synthesis"]
+      }
+    },
+    {
+      text: "You need to prepare for a difficult performance conversation. You want to think through how it might go — possible reactions, what to say, what not to say.",
+      outputType: null,
+      best: "Claude", second: "ChatGPT",
+      bestReason: "Claude handles emotionally complex, interpersonal scenarios with more nuance than most bots. It'll help you think through the human side — reactions, tone, what might land wrong — not just give you an HR-manual checklist.",
+      wrongFeedback: "Try it, and you may find better results with Claude — scenario prep involving emotional complexity and interpersonal risk is where its careful, nuanced responses really distinguish it from generic advice.",
+      combo: "Use Claude to think through the conversation, then ask ChatGPT to draft any written follow-up (like a recap email or PIP outline).", comboType: "together",
+      tellMore: {
+        "Claude": ["Strong at interpersonal and emotionally complex scenarios","Will surface perspectives you may not have considered","Good at role-play style preparation — can simulate the conversation","Avoids the 'HR policy document' tone that makes these conversations feel performative"],
+        "ChatGPT": ["Better at structured written follow-ups (PIPs, meeting notes, talking-point scripts)","Strong at step-by-step frameworks if you want a structured approach","More likely to default to formal, generic language on sensitive topics without very specific prompting"]
+      }
+    },
+    {
+      text: "Your team uses Microsoft 365. You want AI that drafts weekly status reports from inside Word, pulling from actual meeting notes and emails — not a copy-paste workflow.",
+      outputType: null,
+      best: "Copilot", second: "ChatGPT",
+      bestReason: "Copilot is built into Word, Outlook, and Teams. It can draft from your actual emails and meeting notes without you copying anything. No other free-tier tool does this — it lives where the work already is.",
+      wrongFeedback: "Try it, and you may find better results with Copilot — when Microsoft 365 integration is the whole point, a tool embedded in that ecosystem has a structural advantage that no outside bot can replicate.",
+      combo: "Copilot to generate the draft from real context; Claude or ChatGPT to refine the narrative or adjust tone outside the 365 environment.", comboType: "together",
+      tellMore: {
+        "Copilot": ["Native integration in Word, Outlook, Teams, and Excel","Can reference your actual emails, meeting notes, and documents — not just what you paste in","Requires a Microsoft 365 subscription (most workplace plans include it)","Free tier of Copilot at copilot.microsoft.com exists but lacks the deep 365 integration — that requires the paid M365 Copilot add-on"],
+        "ChatGPT": ["Strong for drafting when you can copy-paste the source content in","Good creative range and tone control","No integration with 365 — purely copy-paste in, copy-paste out"]
+      }
+    }
+  ],
+  student: [
+    {
+      text: "Writing a paper on climate migration. You need peer-reviewed sources from the last two years that you can actually cite — not summaries that sound real.",
+      outputType: null,
+      best: "Perplexity", second: "ChatGPT",
+      bestReason: "Perplexity searches the live web and cites sources inline on its free tier. ChatGPT generates plausible-sounding references that sometimes don't exist — a paper-failing, grade-risking problem. For anything you'll formally cite, use Perplexity and verify every source.",
+      wrongFeedback: "Try it, and you may find better results with Perplexity — for academic research, verifiable citations are non-negotiable. ChatGPT is useful once you have your sources confirmed.",
+      combo: "Perplexity to find and verify sources; Claude or ChatGPT to help structure your argument and write the paper once sources are locked.", comboType: "together",
+      tellMore: {
+        "Perplexity": ["Unlimited standard web search with citations on free tier","5 Pro Searches per day free — use standard search for most citation-finding","Always click through and verify the source before citing — AI can occasionally misrepresent what a source says","File upload limited to 5MB on free tier — not for uploading PDFs for analysis"],
+        "ChatGPT": ["Excellent at outlining arguments and drafting paragraphs once you have real sources","Do NOT use to find citations — fabricated references are a real and documented problem","Free tier works well for writing assistance; hit limits on complex extended tasks"]
+      }
+    },
+    {
+      text: "You have a dense 10-page academic reading. You want someone to explain the hard parts clearly and tell you what actually matters for the exam.",
+      outputType: null,
+      best: "Claude", second: "Gemini",
+      bestReason: "Claude's free tier has the most consistent long-document handling of any free option. Paste the full text and ask pointed questions — it reads for meaning, not just surface summary. It'll tell you what the author is actually arguing, not just what they say.",
+      wrongFeedback: "Try it, and you may find better results with Claude — for dense academic text, its ability to diagnose the argument (not just summarize) makes a real difference. Gemini is a solid fallback if you hit Claude's free-tier message limit.",
+      combo: null, comboType: null,
+      tellMore: {
+        "Claude": ["Best free-tier option for long-context document comprehension — reads the whole thing, not just the beginning","Diagnoses the argument rather than just paraphrasing the structure","Will tell you when something is genuinely ambiguous rather than confidently guessing","Free tier has message limits — do your document work in one focused session"],
+        "Gemini": ["Also handles long documents well — Gemini's context window is very large","Good fallback when Claude's free-tier limit is reached","Slightly more likely to summarize structure rather than analyze meaning on complex academic text"]
+      }
+    },
+    {
+      text: "Job hunting and want to practice interviews. You have a specific role — you want realistic questions and honest feedback, not just cheerleading.",
+      outputType: null,
+      best: "ChatGPT", second: "Claude",
+      bestReason: "ChatGPT is the strongest free-tier option for extended role-play scenarios. It holds a realistic interviewer character across multiple turns, asks follow-up pressure questions, and gives specific feedback — not vague encouragement.",
+      wrongFeedback: "Try it, and you may find better results with ChatGPT — for realistic, extended interview role-play, its ability to stay in character and give specific push-back is unmatched at the free tier.",
+      combo: "Use ChatGPT for the live mock interview; ask Claude to review written versions of your answers for tone, clarity, and word choice.", comboType: "together",
+      tellMore: {
+        "ChatGPT": ["Strong at realistic, extended role-play scenarios across multiple turns","Will give specific feedback, not vague encouragement — ask explicitly for honest critique","Can simulate industry-specific interviews with realistic follow-up questions","Free tier message caps may interrupt long sessions — keep each mock interview focused"],
+        "Claude": ["Better at written critique and detailed editing of your answers","Strong at identifying what sounds evasive or rehearsed in text","Less consistent at maintaining an extended role-play character across many turns"]
+      }
+    }
+  ],
+  executive: [
+    {
+      text: "Preparing a board presentation on market positioning. You need a fast read on what your top three competitors are saying publicly right now — actual current messaging.",
+      outputType: null,
+      best: "Perplexity", second: "Gemini",
+      bestReason: "Perplexity is a real-time research engine with citations on its free tier. For competitor intelligence, you need live data — any model trained on historical data will miss what changed last quarter. Standard searches are unlimited free; use them for this.",
+      wrongFeedback: "Try it, and you may find better results with Perplexity — competitor intelligence requires current information with verifiable sources. Training-data-based answers are a real risk here.",
+      combo: "Perplexity to gather current intel with citations; Claude to synthesize it into board-ready narrative language.", comboType: "together",
+      tellMore: {
+        "Perplexity": ["Unlimited standard search with citations on free tier — ideal for this task","5 Pro Searches per day free; standard search handles most competitive research","Sources are clickable — verify claims before putting them in board materials","Cannot analyze proprietary internal files on free tier"],
+        "Gemini": ["Also has live web search capabilities","Better integration with Google Workspace if your board deck lives in Slides","Slightly less research-focused than Perplexity — better as a second pass or synthesis tool"]
+      }
+    },
+    {
+      text: "You need a short video to introduce your organization at an upcoming event — something visual and professional you can generate quickly without a production budget.",
+      outputType: "🎬 Output: short video",
+      best: "Adobe Firefly", second: "Gemini",
+      bestReason: "Adobe Firefly's free tier gives you limited credits for AI video generation — enough to test short clips. Firefly's video is commercially safe (trained on licensed content), which matters for organizational use. Free tier: ~25 generative credits; video clips cost more credits than images.",
+      wrongFeedback: "Try it, and you may find better results with Adobe Firefly — for AI-generated video that's commercially safe and professionally polished, it's the most appropriate free-tier option. Gemini can help with the script and voiceover text.",
+      combo: "Use Gemini to write the script and talking points, then Firefly to generate the visual b-roll and atmospheric clips.", comboType: "together",
+      tellMore: {
+        "Adobe Firefly": ["Free tier: ~25 generative credits/month — video uses more credits than images (roughly 1-2 short clips)","Commercially safe: trained on licensed content, appropriate for organizational/brand use","Video quality is improving rapidly in 2026 — best for short atmospheric clips, not narrative storytelling yet","Upgrade to Firefly Standard ($9.99/mo) for 2,000 credits if you need volume"],
+        "Gemini": ["Strong at scripting, voiceover text, and planning video structure","Can generate images via Gemini's image tools on free tier","Less strong for actual video generation — better as the planning and writing partner"]
+      }
+    },
+    {
+      text: "You want to use AI inside Google Workspace — summarizing meeting notes in Docs, drafting responses in Gmail, prepping agendas in Calendar.",
+      outputType: null,
+      best: "Gemini", second: "Copilot",
+      bestReason: "Gemini is Google's native AI and integrates directly into Docs, Gmail, Meet, and Calendar — it can summarize an email thread you're actually looking at, not one you've copy-pasted elsewhere. Free tier includes basic Gemini access in Google apps.",
+      wrongFeedback: "Try it, and you may find better results with Gemini — when the goal is AI inside your existing Google tools, the native integration is structural. No other tool can read your actual inbox.",
+      combo: null, comboType: null,
+      tellMore: {
+        "Gemini": ["Native integration in Gmail, Docs, Sheets, Meet, and Calendar","Free tier includes basic Gemini in Google apps — deeper features require Google AI Pro ($19.99/mo)","Can summarize, draft, and analyze content directly in-context — no copy-pasting","Most powerful when you're already deep in the Google ecosystem"],
+        "Copilot": ["Microsoft's equivalent for 365 users — same native-integration logic in Outlook, Word, Teams","Irrelevant if your stack is Google — don't pay for overlap","Free Copilot at copilot.microsoft.com works for standalone tasks but lacks the deep 365 integration"]
+      }
+    }
+  ],
+  personal: [
+    {
+      text: "You've been feeling off — low energy, trouble sleeping. Before you see a doctor, you want to understand what questions to ask and what the appointment might cover.",
+      outputType: null,
+      best: "Claude", second: "ChatGPT",
+      bestReason: "Claude handles health topics with appropriate care — it helps you think clearly about your symptoms without catastrophizing or pretending to diagnose. It's good at 'help me prepare for this conversation' rather than 'here's what's wrong with you.'",
+      wrongFeedback: "Try it, and you may find better results with Claude — health questions benefit from a bot that calibrates its confidence carefully. It'll help you prepare for the appointment without overstepping.",
+      combo: "Use Claude to prepare your questions; use Perplexity to look up specific conditions or medications your doctor mentions afterward.", comboType: "together",
+      tellMore: {
+        "Claude": ["Handles health topics with appropriate nuance — acknowledges uncertainty rather than projecting confidence","Good at organizing symptoms and framing questions for a real appointment","Will appropriately note it's not a substitute for medical advice","Free tier message limits apply — keep the conversation focused"],
+        "ChatGPT": ["Also capable on health questions and preparation","Slightly more likely to sound confident where uncertainty is warranted","Good for generating a structured list of questions to bring to your appointment"]
+      }
+    },
+    {
+      text: "You want to finally understand your 401k — contribution limits, traditional vs. Roth differences, and whether your current allocation makes sense.",
+      outputType: null,
+      best: "ChatGPT", second: "Perplexity",
+      bestReason: "ChatGPT is strong at explaining financial concepts through examples and hypothetical scenarios on the free tier. It'll walk you through the logic, not just define terms. Note: always verify specific numbers with an official source — contribution limits change annually.",
+      wrongFeedback: "Try it, and you may find better results with ChatGPT — for building genuine financial understanding through examples and scenarios, it's more useful than a search-based tool. Use Perplexity to verify current limits and rules.",
+      combo: "ChatGPT to understand the concepts and run 'what if' scenarios; Perplexity to verify current contribution limits, recent rule changes, and official IRS guidance.", comboType: "together",
+      tellMore: {
+        "ChatGPT": ["Strong at explaining financial concepts via examples and analogies","Can walk through hypothetical scenarios ('what if I increase contributions by 5%')","Always verify specific dollar limits with IRS.gov or your plan documents — numbers change","This is financial education, not financial advice — consult an advisor for personalized decisions"],
+        "Perplexity": ["Best for finding current, specific data: contribution limits, recent rule changes, IRS updates","Cites official sources — you can click through to verify","Less strong at explanatory back-and-forth; use it for facts, not understanding"]
+      }
+    },
+    {
+      text: "You're planning a two-week trip to Portugal and want it to feel like advice from a well-traveled friend — regional picks, a rough itinerary, and some real restaurant suggestions.",
+      outputType: null,
+      best: "ChatGPT", second: "Perplexity",
+      bestReason: "ChatGPT shines at conversational, personalized travel planning. It'll ask what kind of traveler you are and tailor the itinerary — not give you a recycled tourist brochure. Note: restaurant and business data may not reflect recent closures; verify before you book.",
+      wrongFeedback: "Try it, and you may find better results with ChatGPT — for creative, conversational itinerary planning that adapts to your style and interests, it's the strongest free-tier option.",
+      combo: "Use ChatGPT to plan the trip and itinerary; use Perplexity to check current flight prices, visa requirements, and travel advisories.", comboType: "together",
+      tellMore: {
+        "ChatGPT": ["Excellent at personalized, conversational itinerary planning","Adapts to your travel pace, interests, and budget — ask follow-up questions to refine","Can generate day-by-day schedules, packing lists, and neighborhood guides","Training data may not reflect recent closures — always verify restaurant picks before arrival"],
+        "Perplexity": ["Best for current, time-sensitive information: flight prices, entry requirements, travel advisories","Cites sources — links directly to booking sites and official government pages","Less strong at the creative, personalized planning side — use it for logistics, not inspiration"]
+      }
+    }
+  ]
+};
+
+const mainTools = ["ChatGPT","Gemini","Claude","Perplexity","Copilot"];
+const specialtyTools = ["Adobe Firefly","NotebookLM"];
+
+let currentCategory = null, currentIndex = 0, currentScenarios = [], answered = false, tellMoreOpen = false;
+
+function openModal() {
+  document.getElementById('modal-overlay').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('show');
+}
+
+function startCategory(cat) {
+  currentCategory = cat; currentIndex = 0;
+  currentScenarios = scenarios[cat]; answered = false;
+  document.getElementById('category-view').style.display = 'none';
+  document.getElementById('game-view').style.display = 'block';
+  document.getElementById('finish-screen').classList.remove('show');
+  loadScenario();
+}
+function backToCategories() {
+  document.getElementById('category-view').style.display = 'block';
+  document.getElementById('game-view').style.display = 'none';
+  document.getElementById('finish-screen').classList.remove('show');
+}
+
+function loadScenario() {
+  const s = currentScenarios[currentIndex];
+  answered = false; tellMoreOpen = false;
+  document.getElementById('scenario-num').textContent = 'Scenario ' + (currentIndex+1) + ' of ' + currentScenarios.length;
+  document.getElementById('scenario-text').textContent = s.text;
+
+  const badgeWrap = document.getElementById('output-badge-wrap');
+  badgeWrap.innerHTML = s.outputType ? '<div class="output-badge">' + s.outputType + '</div>' : '';
+
+  const grid = document.getElementById('tools-grid');
+  const spec = document.getElementById('specialty-slot');
+  grid.innerHTML = ''; spec.innerHTML = '';
+
+  mainTools.forEach(t => {
+    const btn = document.createElement('button');
+    btn.className = 'tool-btn'; btn.textContent = t;
+    btn.onclick = () => selectTool(t);
+    grid.appendChild(btn);
+  });
+
+  specialtyTools.forEach(t => {
+    const sb = document.createElement('button');
+    sb.className = 'specialty-btn'; sb.textContent = '🔧 ' + t;
+    sb.onclick = () => selectTool(t);
+    spec.appendChild(sb);
+  });
+
+  const rb = document.getElementById('result-box');
+  rb.className = 'result-box';
+  document.getElementById('tell-more-panel').classList.remove('show');
+  document.getElementById('tell-more-btn').textContent = '+ Tell me more';
+  document.getElementById('next-btn').disabled = true;
+  updateDots();
+}
+
+function selectTool(tool) {
+  if (answered) return;
+  answered = true;
+  const s = currentScenarios[currentIndex];
+  const correct = tool === s.best;
+
+  document.querySelectorAll('.tool-btn, .specialty-btn').forEach(btn => {
+    btn.disabled = true;
+    const t = btn.textContent.replace('🔧 ','');
+    if (t === s.best) btn.classList.add('is-best');
+    else if (t === s.second) btn.classList.add('is-second');
+    if (t === tool && correct) btn.classList.add('selected-right');
+    else if (t === tool && !correct) btn.classList.add('selected-wrong');
+  });
+
+  const rb = document.getElementById('result-box');
+  rb.className = 'result-box show pop ' + (correct ? 'correct' : 'wrong');
+  document.getElementById('result-icon').textContent = correct ? '⭐' : '💡';
+  const rt = document.getElementById('result-title');
+  rt.textContent = correct ? 'Great instinct.' : "Good thinking — here's another angle.";
+  rt.className = 'result-title ' + (correct ? 'green' : 'orange');
+  document.getElementById('result-text').textContent = correct ? s.bestReason : s.wrongFeedback;
+
+  document.getElementById('result-ranking').innerHTML =
+    '<div class="rank-item"><span class="rank-badge gold">1st</span><span><strong>' + s.best + '</strong> — ' + s.bestReason.split('.')[0] + '.</span></div>' +
+    '<div class="rank-item"><span class="rank-badge silver">2nd</span><span><strong>' + s.second + '</strong></span></div>';
+
+  const cw = document.getElementById('combo-note-wrap');
+  cw.innerHTML = s.combo ? '<p class="combo-note">' + (s.comboType==='together' ? '🤝 <strong>Better together:</strong> ' : '⚡ <strong>Or pit them:</strong> ') + s.combo + '</p>' : '';
+
+  const tp = document.getElementById('tell-more-panel');
+  let html = '';
+  Object.keys(s.tellMore||{}).forEach(tn => {
+    html += '<h4>' + tn + '</h4><ul>';
+    s.tellMore[tn].forEach(i => { html += '<li>' + i + '</li>'; });
+    html += '</ul>';
+  });
+  tp.innerHTML = html;
+  document.getElementById('next-btn').disabled = false;
+  updateDots();
+}
+
+function toggleTellMore() {
+  tellMoreOpen = !tellMoreOpen;
+  document.getElementById('tell-more-panel').classList.toggle('show', tellMoreOpen);
+  document.getElementById('tell-more-btn').textContent = tellMoreOpen ? '− Less' : '+ Tell me more';
+}
+
+function nextScenario() {
+  currentIndex++;
+  if (currentIndex >= currentScenarios.length) {
+    document.getElementById('game-view').style.display = 'none';
+    document.getElementById('finish-screen').classList.add('show');
+  } else { loadScenario(); }
+}
+
+function updateDots() {
+  const dots = document.getElementById('progress-dots');
+  dots.innerHTML = '';
+  currentScenarios.forEach((_,i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < currentIndex ? ' done' : i === currentIndex ? ' active' : '');
+    dots.appendChild(d);
+  });
+}
+</script>
+</body>
+</html>
